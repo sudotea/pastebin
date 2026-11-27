@@ -5,6 +5,7 @@ node_modules
 .vercel
 .netlify
 .wrangler
+.cloudflare
 /.svelte-kit
 /build
 
@@ -22,7 +23,9 @@ Thumbs.db
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-package-lock.json
-bun.lock
+# Local notes
+PROJECT.md
+UPDATE.md
 
-.vercel
+# Local database
+/data

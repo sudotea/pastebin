@@ -1,0 +1,54 @@
+.snippet .hljs-keyword,
+.snippet .hljs-built_in,
+.snippet .hljs-selector-tag {
+	color: var(--syntax-keyword);
+}
+
+.snippet .hljs-string,
+.snippet .hljs-regexp,
+.snippet .hljs-addition {
+	color: var(--syntax-string);
+}
+
+.snippet .hljs-number,
+.snippet .hljs-literal,
+.snippet .hljs-symbol {
+	color: var(--syntax-constant);
+}
+
+.snippet .hljs-attr,
+.snippet .hljs-attribute,
+.snippet .hljs-property,
+.snippet .hljs-variable,
+.snippet .hljs-template-variable {
+	color: var(--syntax-name);
+}
+
+.snippet .hljs-title,
+.snippet .hljs-title.function_,
+.snippet .hljs-section {
+	color: var(--syntax-function);
+}
+
+.snippet .hljs-type,
+.snippet .hljs-title.class_,
+.snippet .hljs-params {
+	color: var(--syntax-type);
+}
+
+.snippet .hljs-meta,
+.snippet .hljs-operator,
+.snippet .hljs-punctuation,
+.snippet .hljs-subst {
+	color: var(--syntax-operator);
+}
+
+.snippet .hljs-comment,
+.snippet .hljs-quote {
+	color: var(--syntax-comment);
+	font-style: italic;
+}
+
+.snippet .hljs-deletion {
+	color: #ef4444;
+}

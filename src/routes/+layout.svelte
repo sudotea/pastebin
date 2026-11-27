@@ -1,25 +1,31 @@
 <script lang="ts">
-	import '../app.css';
-	import NavBar from '$lib/components/NavBar.svelte';
+	import './layout.css';
+	import type { IconName } from '#lib/components/Icon.svelte';
+	import NavBar from '#lib/components/NavBar.svelte';
+	import PageTimingReporter from '#lib/components/PageTimingReporter.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import type { LayoutProps } from './$types';
 
-	let { children } = $props();
-	
-	let navItems = [
-		{ title: 'Info', href: '/info' },
-		{ title: 'API', href: '/api' }
+	let { children, data }: LayoutProps = $props();
+
+	const navItems: { title: string; href: string; icon: IconName }[] = [
+		{ title: 'Info', href: '/info', icon: 'info' },
+		{ title: 'API', href: '/api', icon: 'terminal' }
 	];
 </script>
 
-<svelte:head>
-	<title>PasteBin</title>
 
-	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<meta name="description" content="A simple pastebin clone" />
-	<meta name="image" content="/BinChan.png" />
+<PageTimingReporter />
 
-</svelte:head>
-
-<main class="h-fit min-h-screen flex flex-col dark:bg-surface-900">
-	<NavBar title="THE BIN" items={navItems} />
-	{@render children()}
-</main>
+<div class="flex min-h-screen flex-col">
+	<NavBar
+		title="THE BIN"
+		items={navItems}
+		user={data.user}
+		registrationEnabled={data.siteSettings.registrationEnabled}
+	/>
+	<main class="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:py-14">
+		{@render children()}
+	</main>
+	<SiteFooter />
+</div>

@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme static {
+	--font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+	--color-midnight: #222831;
+	--color-slate: #393e46;
+	--color-taupe: #948979;
+	--color-sand: #dfd0b8;
+}
+
+@theme inline {
+	--color-canvas: var(--canvas);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-ink: var(--ink);
+	--color-ink-muted: var(--ink-muted);
+	--color-ink-subtle: var(--ink-subtle);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-ink: var(--accent-ink);
+	--color-accent-text: var(--accent-text);
+	--color-focus: var(--focus);
+	--color-code: var(--code-background);
+	--color-code-ink: var(--code-ink);
+}
+
+@layer base {
+	:root {
+		--canvas: #e3dbcc;
+		--surface: #ebe4d7;
+		--surface-raised: #dbd1be;
+		--line: #d0c4ae;
+		--line-strong: #b5a78f;
+		--ink: #222831;
+		--ink-muted: #393e46;
+		--ink-subtle: #6b6254;
+
+		--accent: #222831;
+		--accent-hover: #393e46;
+		--accent-ink: #dfd0b8;
+		--accent-text: #6e6355;
+		--focus: #948979;
+
+		--code-background: #efe9de;
+		--code-gutter: #a39886;
+		--code-active-line: rgb(148 137 121 / 0.1);
+		--code-selection: rgb(148 137 121 / 0.3);
+		--code-ink: #222831;
+		--syntax-keyword: #8a4b2f;
+		--syntax-name: #a3462e;
+		--syntax-function: #2f5f8a;
+		--syntax-constant: #8a6a1f;
+		--syntax-type: #3d6b5c;
+		--syntax-operator: #5a6470;
+		--syntax-comment: #948979;
+		--syntax-string: #4f7a3a;
+		--syntax-heading: #8a4b2f;
+	}
+
+	.dark {
+		--canvas: #222831;
+		--surface: #2c323b;
+		--surface-raised: #393e46;
+		--line: #3b414a;
+		--line-strong: #4c525b;
+		--ink: #dfd0b8;
+		--ink-muted: #cbbea8;
+		--ink-subtle: #a89d8b;
+
+		--accent: #dfd0b8;
+		--accent-hover: #ebe0cc;
+		--accent-ink: #222831;
+		--accent-text: #dfd0b8;
+		--focus: #948979;
+
+		--code-background: #262c35;
+		--code-gutter: #6b717b;
+		--code-active-line: rgb(223 208 184 / 0.05);
+		--code-selection: rgb(148 137 121 / 0.45);
+		--code-ink: #dfd0b8;
+		--syntax-keyword: #e0a982;
+		--syntax-name: #e8b4a0;
+		--syntax-function: #9fc3de;
+		--syntax-constant: #e6c47e;
+		--syntax-type: #9fd1bf;
+		--syntax-operator: #b3a896;
+		--syntax-comment: #7d7569;
+		--syntax-string: #b5cf96;
+		--syntax-heading: #e0a982;
+	}
+
+	html {
+		@apply bg-canvas text-ink antialiased;
+		color-scheme: light;
+	}
+
+	html.dark {
+		color-scheme: dark;
+	}
+
+	body {
+		@apply min-h-screen font-sans;
+	}
+
+	[type='checkbox'] {
+		@apply rounded-sm border-line-strong bg-canvas text-accent focus:ring-focus focus:ring-offset-canvas;
+	}
+
+	[type='radio'] {
+		@apply border-line-strong bg-canvas text-accent focus:ring-focus focus:ring-offset-canvas;
+	}
+
+	::selection {
+		background-color: rgb(148 137 121 / 0.4);
+	}
+
+	@media (max-width: 639px) {
+		.cm-editor {
+			font-size: 16px !important;
+		}
+	}
+}
+
+@utility card {
+	@apply rounded-lg border border-line bg-surface;
+}
+
+@utility field {
+	@apply w-full rounded-md border-line-strong bg-canvas px-3 py-2 text-base text-ink shadow-none transition placeholder:text-ink-subtle focus:border-focus focus:ring-1 focus:ring-focus sm:text-sm;
+}
+
+@utility button {
+	@apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed;
+}
+
+@utility button-primary {
+	@apply button bg-accent text-accent-ink hover:bg-accent-hover disabled:opacity-45 disabled:hover:bg-accent;
+}
+
+@utility button-secondary {
+	@apply button border border-line-strong bg-surface text-ink hover:bg-surface-raised disabled:opacity-60;
+}
+
+@utility button-ghost {
+	@apply button text-ink-muted hover:bg-surface-raised hover:text-ink disabled:opacity-60;
+}
+
+@utility button-danger {
+	@apply button text-red-600 hover:bg-red-500/10 dark:text-red-400 disabled:opacity-60;
+}
+
+@utility link {
+	@apply font-medium text-accent-text underline underline-offset-4 decoration-focus hover:decoration-accent-text;
+}

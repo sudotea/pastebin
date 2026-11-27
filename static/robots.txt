@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /admin
+Disallow: /account
+Disallow: /dashboard
+Disallow: /bins
+Disallow: /auth
+Disallow: /api/
+Allow: /api$
+Disallow: /forgot-password
+Disallow: /reset-password
