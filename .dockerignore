@@ -1,0 +1,16 @@
+node_modules
+build
+.svelte-kit
+.git
+.vscode
+.env
+.env.*
+!.env.example
+Dockerfile
+docker-compose.yml
+*.log
+.github
+PROJECT.md
+UPDATE.md
+README.md
+data
