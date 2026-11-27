@@ -2,7 +2,7 @@ import type { LanguageId } from '#lib/languages.ts';
 import type { BinVisibility, UserRole } from '#lib/types.ts';
 import type { BinRecord, BinSummaryRecord, UserRecord } from '../types.ts';
 
-export interface UserRow {
+export type UserRow = {
 	id: string;
 	email: string;
 	name: string;
@@ -13,9 +13,9 @@ export interface UserRow {
 	must_change_password: number;
 	created_at: number;
 	last_login_at: number | null;
-}
+};
 
-export interface BinRow {
+export type BinRow = {
 	public_id: string;
 	name: string;
 	language: LanguageId;
@@ -33,7 +33,7 @@ export interface BinRow {
 	last_viewed_at: number | null;
 	created_at: number;
 	updated_at: number;
-}
+};
 
 export type BinSummaryRow = Pick<
 	BinRow,

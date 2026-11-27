@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import Icon, { type IconName } from './Icon.svelte';
 	import {
 		anonymousExpiryChoices,
@@ -30,9 +31,9 @@
 		private: 'eye'
 	};
 
-	let visibility = $state<BinVisibility>(initialVisibility);
+	let visibility = $state<BinVisibility>(untrack(() => initialVisibility));
 	let burnAfterReading = $state(false);
-	let hadPassword = initialVisibility === 'password';
+	let hadPassword = untrack(() => initialVisibility === 'password');
 
 	let availableExpiryChoices = $derived(isSignedIn ? expiryChoices : anonymousExpiryChoices);
 	let defaultExpiry = $derived(isSignedIn ? 'never' : '1w');

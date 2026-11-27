@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import BinSettingsFields from './BinSettingsFields.svelte';
 	import CodeEditor from './CodeEditor.svelte';
@@ -39,9 +40,9 @@
 	}: Props = $props();
 
 	let formElement: HTMLFormElement;
-	let name = $state(initialName);
-	let language = $state<LanguageId>(initialLanguage);
-	let content = $state(initialContent);
+	let name = $state(untrack(() => initialName));
+	let language = $state<LanguageId>(untrack(() => initialLanguage));
+	let content = $state(untrack(() => initialContent));
 	let pendingImage = $state.raw<File | null>(null);
 	let isSubmitting = $state(false);
 

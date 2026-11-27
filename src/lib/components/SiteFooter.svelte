@@ -10,13 +10,15 @@
 		{ title: 'GitHub', href: sourceCodeUrl, icon: 'github', isExternal: true }
 	];
 
-	const speedStyles = {
+	type PageSpeed = 'fast' | 'medium' | 'slow';
+
+	const speedStyles: Record<PageSpeed, string> = {
 		fast: 'border-emerald-600/30 bg-emerald-600/15 text-emerald-800 dark:text-emerald-300',
 		medium: 'border-amber-600/30 bg-amber-500/15 text-amber-800 dark:text-amber-300',
 		slow: 'border-red-600/30 bg-red-500/15 text-red-800 dark:text-red-300'
 	};
 
-	let speed = $derived.by(() => {
+	let speed = $derived.by((): PageSpeed => {
 		const durationMs = latestPageTiming.durationMs ?? 0;
 		if (durationMs < 800) return 'fast';
 		if (durationMs < 2500) return 'medium';

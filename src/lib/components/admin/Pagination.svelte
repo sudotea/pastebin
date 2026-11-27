@@ -7,7 +7,7 @@
 	let pageCount = $derived(Math.max(1, Math.ceil(totalCount / pageSize)));
 
 	function pageLink(pageNumber: number): string {
-		const query = new URLSearchParams(page.url.searchParams);
+		const query = new URLSearchParams(page.url.searchParams.toString());
 		query.set('page', String(pageNumber));
 		return `?${query}`;
 	}

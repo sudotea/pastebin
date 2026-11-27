@@ -1,4 +1,5 @@
-import { error, redirect, type Handle, type ServerInit } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
 import { startExpiredBinCleanup } from '#lib/server/binRemoval.ts';
 import { recordRequest } from '#lib/server/metrics.ts';
 import { getSessionUser } from '#lib/server/sessions.ts';

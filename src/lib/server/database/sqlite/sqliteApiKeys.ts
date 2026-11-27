@@ -2,7 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { ApiKeyRecord, ApiKeyRepository } from '../types.ts';
 import { toOptionalDate, toUserRecord, type UserRow } from './sqliteRows.ts';
 
-interface ApiKeyRow {
+type ApiKeyRow = {
 	id: string;
 	user_id: string;
 	name: string;
@@ -10,7 +10,7 @@ interface ApiKeyRow {
 	key_prefix: string;
 	created_at: number;
 	last_used_at: number | null;
-}
+};
 
 function toApiKeyRecord(row: ApiKeyRow): ApiKeyRecord {
 	return {

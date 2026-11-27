@@ -2,7 +2,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import type { SessionRepository } from '../types.ts';
 import { toOptionalDate, toUserRecord, type UserRow } from './sqliteRows.ts';
 
-interface SessionRow {
+type SessionRow = {
 	token_hash: string;
 	user_id: string;
 	user_agent: string | null;
@@ -10,7 +10,7 @@ interface SessionRow {
 	expires_at: number;
 	created_at: number;
 	last_seen_at: number | null;
-}
+};
 
 export function createSqliteSessionRepository(database: DatabaseSync): SessionRepository {
 	const insertSession = database.prepare(`
