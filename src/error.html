@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="robots" content="noindex" />
+		<title>%sveltekit.status% | THE BIN</title>
+		<link rel="icon" href="/favicon.png" />
+		<script src="/theme.js"></script>
+		<style>
+			:root {
+				--canvas: #e3dbcc;
+				--surface: #ebe4d7;
+				--line: #d0c4ae;
+				--ink: #222831;
+				--ink-muted: #393e46;
+				--accent: #222831;
+				--accent-hover: #393e46;
+				--accent-ink: #dfd0b8;
+				--accent-text: #6e6355;
+			}
+
+			.dark {
+				--canvas: #222831;
+				--surface: #2c323b;
+				--line: #3b414a;
+				--ink: #dfd0b8;
+				--ink-muted: #cbbea8;
+				--accent: #dfd0b8;
+				--accent-hover: #ebe0cc;
+				--accent-ink: #222831;
+				--accent-text: #dfd0b8;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 24px 16px;
+				background: var(--canvas);
+				color: var(--ink);
+				font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+			}
+
+			.error-card {
+				width: 100%;
+				max-width: 420px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 12px;
+				padding: 32px 24px;
+				text-align: center;
+				background: var(--surface);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+			}
+
+			.error-image {
+				width: 160px;
+				height: 160px;
+			}
+
+			.error-status {
+				margin: 0;
+				font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+				font-size: 56px;
+				font-weight: 700;
+				line-height: 1;
+				color: var(--accent-text);
+			}
+
+			.error-message {
+				margin: 0;
+				font-size: 20px;
+				font-weight: 600;
+				overflow-wrap: anywhere;
+			}
+
+			.error-hint {
+				margin: 0;
+				color: var(--ink-muted);
+				font-size: 14px;
+			}
+
+			.home-link {
+				margin-top: 8px;
+				padding: 10px 18px;
+				border-radius: 10px;
+				background: var(--accent);
+				color: var(--accent-ink);
+				font-weight: 600;
+				text-decoration: none;
+			}
+
+			.home-link:hover {
+				background: var(--accent-hover);
+			}
+		</style>
+	</head>
+	<body>
+		<main class="error-card">
+			<img src="/BinChan.png" alt="BinChan" class="error-image" width="160" height="160" />
+			<p class="error-status">%sveltekit.status%</p>
+			<h1 class="error-message">%sveltekit.error.message%</h1>
+			<p class="error-hint">BinChan tripped over something (&gt;w&lt;)</p>
+			<a href="/" class="home-link">Back to home</a>
+		</main>
+	</body>
+</html>

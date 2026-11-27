@@ -81,7 +81,7 @@ A ready-made image is published to the GitHub Container Registry every time the 
 
 ### Signing in with your company login
 
-THE BIN works with Keycloak, Authentik and Authelia. Create an app in your login provider with the redirect address `<your site address>/auth/oidc/callback`, then fill in the `OIDC_` settings in `.env`. A "Continue with ..." button appears on the sign in page once it is set up.
+THE BIN works with Keycloak, Authentik and Authelia. Create an app in your login provider with the redirect address `<your site address>/auth/oidc/callback`, then fill in the `OIDC_` settings in `.env`. A "Continue with ..." button appears on the sign in page once it is set up. Make sure `ORIGIN` is set to your public site address so the redirect address matches. Some providers, like older Authentik versions, never mark emails as verified; set `OIDC_TRUST_EMAIL=true` to let single sign-on link to an existing account with the same email.
 
 ### Password reset emails
 

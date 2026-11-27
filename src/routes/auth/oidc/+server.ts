@@ -24,5 +24,5 @@ export const GET: RequestHandler = async ({ cookies, url, getClientAddress }) =>
 	}
 
 	saveLoginFlow(cookies, flow);
-	redirect(302, authorizationUrl);
+	return new Response(null, { status: 302, headers: { location: authorizationUrl } });
 };

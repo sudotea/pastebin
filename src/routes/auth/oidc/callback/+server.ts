@@ -2,7 +2,11 @@ import { redirect, type Cookies } from '@sveltejs/kit';
 import { timingSafeEqual } from 'node:crypto';
 import { setFlashMessage } from '#lib/server/flashMessage.ts';
 import { takeLoginFlow } from '#lib/server/loginFlowCookie.ts';
-import { completeLogin, type SingleSignOnIdentity } from '#lib/server/openIdConnect.ts';
+import {
+	completeLogin,
+	SingleSignOnError,
+	type SingleSignOnIdentity
+} from '#lib/server/openIdConnect.ts';
 import { createSession } from '#lib/server/sessions.ts';
 import { findOrCreateSingleSignOnUser } from '#lib/server/users.ts';
 import type { RequestHandler } from './$types';
@@ -24,7 +28,12 @@ export const GET: RequestHandler = async (event) => {
 	const code = url.searchParams.get('code');
 	const state = url.searchParams.get('state') ?? '';
 
-	if (url.searchParams.has('error')) failLogin(cookies, 'Single sign-on was cancelled.');
+	if (url.searchParams.has('error')) {
+		const providerError = url.searchParams.get('error');
+		const providerErrorDescription = url.searchParams.get('error_description') ?? '';
+		console.error(`Single sign-on error: ${providerError} ${providerErrorDescription}`);
+		failLogin(cookies, 'Single sign-on was cancelled.');
+	}
 	if (!flow || !code || !isSameText(flow.state, state)) {
 		failLogin(cookies, 'The sign in request expired. Please try again.');
 	}
@@ -34,7 +43,11 @@ export const GET: RequestHandler = async (event) => {
 		identity = await completeLogin(url.origin, code, flow);
 	} catch (loginError) {
 		console.error(loginError);
-		failLogin(cookies, 'Could not sign in with single sign-on. Please try again.');
+		const message =
+			loginError instanceof SingleSignOnError
+				? loginError.message
+				: 'Could not sign in with single sign-on. Please try again.';
+		failLogin(cookies, message);
 	}
 
 	const result = await findOrCreateSingleSignOnUser(identity);

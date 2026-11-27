@@ -58,6 +58,10 @@ export const variables = defineEnvVars({
 		description: 'OpenID Connect client secret',
 		schema: optional
 	},
+	OIDC_TRUST_EMAIL: {
+		description: 'Treat emails from the identity provider as verified so they can link to existing accounts',
+		schema: (value) => value?.trim().toLowerCase() === 'true'
+	},
 	OIDC_DISPLAY_NAME: {
 		description: 'Name shown on the single sign-on button',
 		schema: (value) => value || 'Single Sign-On'
