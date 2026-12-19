@@ -27,7 +27,8 @@ THE BIN is a simple place to share snippets. Paste some code or text, pick a lan
 - **Paste and share** - Save text or code and get a short link instantly
 - **48 languages** - Syntax highlighting for JavaScript, TypeScript, Python, Go, Rust, C#, SQL, YAML, Typst and more, with a Markdown preview
 - **Image sharing** - Upload PNG, JPEG, GIF or WebP images, or paste one straight into the editor
-- **Private and password bins** - Share by link, protect a bin with a password, or keep it just for you
+- **Private and password bins** - Share by link, encrypt a bin with a password, or keep it just for you
+- **Encrypted password bins** - Password protected bins are encrypted with their password, so not even site admins can read them. A lost password cannot be recovered
 - **Expiring bins** - Delete a bin after 10 minutes up to a month, or the first time someone opens it. Bins made without an account are removed after a week
 - **Embeds and QR codes** - Copy an embed code for other sites, or scan a QR code to open a bin on your phone
 - **Line links** - Click a line number to share a link that points to that exact line
@@ -47,7 +48,7 @@ The first person to sign up becomes the site admin. Admins get an admin panel, f
 
 - See how many users, bins and images the site has
 - Manage users: add accounts, give admin rights, rename, change emails, disable, set passwords or send reset links, require a password change, see and sign out their devices, revoke their API keys or remove them
-- Browse any bin and remove many at once
+- Browse any bin and remove many at once (password protected bins stay encrypted and can only be removed, not read)
 - See which bins and people use the most storage
 - Turn new sign ups on or off
 - Choose the largest image people can upload and the total storage the site can use
@@ -90,3 +91,15 @@ Fill in the `SMTP_` settings in `.env` to let people reset a forgotten password 
 ## License
 
 Released under the GNU General Public License v3.0.
+
+## Donate
+
+If you like this project, consider donating to me. It will help me to maintain this project and make more projects like this.
+
+As a broke college student, every donation goes straight to the important things: textbooks, energy drinks, and upgrading my diet from instant ramen to slightly more expensive instant ramen.
+
+<div align="center">
+
+<a href="https://ko-fi.com/sirblob"><img src="https://img.shields.io/badge/Donate_on_Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" height="40" alt="Donate on Ko-fi" /></a>
+
+</div>
