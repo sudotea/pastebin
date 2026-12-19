@@ -76,7 +76,7 @@ const { bins, hasMore } = await response.json();`
 			path: '/api/bins/:id',
 			title: 'Update a bin',
 			description:
-				'Changes one of your bins. Send only the fields you want to change. Image bins can change their name and sharing options.',
+				'Changes one of your bins. Send only the fields you want to change. Image bins can change their name and sharing options. Password protected bins are encrypted, so also send the current password in the X-Bin-Password header.',
 			pathParameters: [binIdParameter],
 			bodyFields: [
 				{ name: 'name', type: 'string', required: false, description: 'A new title.' },
@@ -131,7 +131,7 @@ const { bins, hasMore } = await response.json();`
 			method: 'PUT',
 			path: '/api/images/:id',
 			title: 'Replace an image',
-			description: 'Swaps the image in one of your image bins. The link stays the same. Send the file the same way as when uploading.',
+			description: 'Swaps the image in one of your image bins. The link stays the same. Send the file the same way as when uploading. For password protected bins, also send the current password in the X-Bin-Password header.',
 			pathParameters: [binIdParameter],
 			bodyFields: [{ name: 'body', type: 'binary', required: true, description: 'The new image file with its image Content-Type.' }],
 			requestSamples: [

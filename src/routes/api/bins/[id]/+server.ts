@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { applyBinUpdate, findOwnedBin, requireApiUser, type BinUpdateRequest } from '#lib/server/apiBins.ts';
 import { resolveApiUser } from '#lib/server/apiKeys.ts';
 import { readJsonBody } from '#lib/server/apiRequests.ts';
-import { readPasswordHeader } from '#lib/server/binAccess.ts';
+import { openBin, readPasswordHeader } from '#lib/server/binAccess.ts';
 import { deleteOwnBin } from '#lib/server/binRemoval.ts';
 import { binLinks } from '#lib/server/binResponses.ts';
 import { completeView, findAccessibleBin, toBinDetails } from '#lib/server/binViewing.ts';
@@ -34,11 +34,12 @@ export const GET: RequestHandler = async ({ params, request, url, getClientAddre
 export const PATCH: RequestHandler = async (event) => {
 	enforceCreationLimit(event);
 	const apiUser = await requireApiUser(event.request);
-	const bin = await findOwnedBin(event.params.id, apiUser);
+	const { bin, binKey } = await findOwnedBin(event.params.id, apiUser, event.request);
 	const changes = await readJsonBody<BinUpdateRequest>(event.request);
 
-	await applyBinUpdate(bin, apiUser, changes);
-	const updatedBin = await findBinRecord(bin.publicId);
+	const newBinKey = await applyBinUpdate(bin, apiUser, changes, binKey);
+	const storedBin = await findBinRecord(bin.publicId);
+	const updatedBin = storedBin ? openBin(storedBin, newBinKey) : null;
 	if (!updatedBin) error(404, 'Bin not found');
 
 	const { isOwner, canManage, isEmbeddable, ...details } = toBinDetails(updatedBin, apiUser);

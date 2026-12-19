@@ -100,6 +100,10 @@
 					placeholder={isEditing && hadPassword ? 'Leave blank to keep the current password' : 'Choose a password'}
 					aria-label="Bin password"
 				/>
+				<p class="text-xs text-ink-muted">
+					The bin is encrypted with this password. Nobody, not even site admins, can read it without the
+					password, and a lost password cannot be recovered.
+				</p>
 			{/if}
 		</fieldset>
 

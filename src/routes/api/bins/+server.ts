@@ -51,7 +51,8 @@ export const POST: RequestHandler = async (event) => {
 	);
 	if (!created.ok) error(507, created.message);
 
-	return json({ id: created.value, ...binLinks(event.url.origin, created.value) }, { status: 201 });
+	const binId = created.value.id;
+	return json({ id: binId, ...binLinks(event.url.origin, binId) }, { status: 201 });
 };
 
 const maxPageSize = 100;

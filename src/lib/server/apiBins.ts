@@ -1,5 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { authenticateApiKey } from './apiKeys.ts';
+import { checkBinAccess, readPasswordHeader, type AccessResult } from './binAccess.ts';
+import type { BinKey } from './binEncryption.ts';
 import { parseBinSettings, type RawBinSettings } from './binSettings.ts';
 import { findBinRecord, updateBin } from './bins.ts';
 import type { BinRecord } from './database/index.ts';
@@ -19,10 +21,12 @@ export async function requireApiUser(request: Request): Promise<SessionUser> {
 	return user;
 }
 
-export async function findOwnedBin(binId: string, user: SessionUser): Promise<BinRecord> {
+export async function findOwnedBin(binId: string, user: SessionUser, request: Request): Promise<AccessResult> {
 	const bin = await findBinRecord(binId);
 	if (!bin || bin.ownerId !== user.id) error(404, 'Bin not found');
-	return bin;
+	const result = await checkBinAccess(bin, { viewer: user, password: readPasswordHeader(request) });
+	if (result.access !== 'granted') error(401, 'Send the bin password in the X-Bin-Password header');
+	return result;
 }
 
 function settingsForUpdate(bin: BinRecord, changes: RawBinSettings, isImage: boolean) {
@@ -38,7 +42,12 @@ function settingsForUpdate(bin: BinRecord, changes: RawBinSettings, isImage: boo
 	return settings.value;
 }
 
-export async function applyBinUpdate(bin: BinRecord, user: SessionUser, changes: BinUpdateRequest) {
+export async function applyBinUpdate(
+	bin: BinRecord,
+	user: SessionUser,
+	changes: BinUpdateRequest,
+	binKey: BinKey | null
+): Promise<BinKey | null> {
 	const isImage = bin.language === 'img';
 	const language = changes.language ?? bin.language;
 	if (!isLanguageId(language) || (language === 'img') !== isImage) {
@@ -55,18 +64,25 @@ export async function applyBinUpdate(bin: BinRecord, user: SessionUser, changes:
 
 	const name = changes.name === undefined ? bin.name : cleanName(changes.name);
 	const settings = settingsForUpdate(bin, changes, isImage);
-	const result = await updateBin(bin.publicId, user.id, { name, language, content, image: null }, settings);
+	const result = await updateBin(bin.publicId, user.id, { name, language, content, image: null }, settings, binKey);
 	if (!result.ok) error(400, result.message);
+	return result.value;
 }
 
-export async function replaceBinImage(bin: BinRecord, user: SessionUser, image: ImageUpload) {
+export async function replaceBinImage(
+	bin: BinRecord,
+	user: SessionUser,
+	image: ImageUpload,
+	binKey: BinKey | null
+) {
 	if (bin.language !== 'img') error(400, 'This is a text bin. Use PATCH /api/bins/:id instead');
 	const settings = settingsForUpdate(bin, {}, true);
 	const result = await updateBin(
 		bin.publicId,
 		user.id,
 		{ name: bin.name, language: 'img', content: '', image },
-		settings
+		settings,
+		binKey
 	);
 	if (!result.ok) error(507, result.message);
 }

@@ -32,14 +32,14 @@ export const actions = {
 		if (!loginLimiter(`bin-password:${event.getClientAddress()}`)) {
 			return fail(429, { errorMessage: 'Too many attempts. Try again in a minute.' });
 		}
-		const { bin, access } = await findAccessibleBin(event.params.id, {
+		const result = await findAccessibleBin(event.params.id, {
 			viewer: event.locals.user,
 			password
 		});
-		if (access !== 'granted') return fail(403, { errorMessage: 'That password is not correct.' });
+		if (result.access !== 'granted') return fail(403, { errorMessage: 'That password is not correct.' });
 
-		await grantAccessCookie(event.cookies, bin);
-		redirect(303, `/${bin.publicId}`);
+		await grantAccessCookie(event.cookies, result);
+		redirect(303, `/${result.bin.publicId}`);
 	},
 
 	reveal: async ({ params, locals, cookies }) => {

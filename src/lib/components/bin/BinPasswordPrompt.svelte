@@ -15,7 +15,9 @@
 			<Icon name="lock" size={22} />
 		</span>
 		<h1 class="text-2xl font-bold tracking-tight">This bin is protected</h1>
-		<p class="text-sm text-ink-muted">Enter the password the owner gave you to open it.</p>
+		<p class="text-sm text-ink-muted">
+			This bin is encrypted. Enter its password to open it.
+		</p>
 	</div>
 	<StatusMessage {errorMessage} />
 	<form

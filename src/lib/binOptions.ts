@@ -23,7 +23,7 @@ export const anonymousExpiryChoices = expiryChoices.filter(
 
 export const visibilityChoices: { id: BinVisibility; label: string; description: string }[] = [
 	{ id: 'link', label: 'Anyone with the link', description: 'The default. Not listed anywhere.' },
-	{ id: 'password', label: 'Password protected', description: 'Visitors must enter a password.' },
+	{ id: 'password', label: 'Password protected', description: 'Encrypted. Only people with the password can open it.' },
 	{ id: 'private', label: 'Only me', description: 'Only you can open it while signed in.' }
 ];
 

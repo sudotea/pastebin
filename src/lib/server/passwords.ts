@@ -1,10 +1,10 @@
 import { randomBytes, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 
-const keyLength = 64;
+const passwordHashLength = 64;
 const scryptOptions: ScryptOptions = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
 const hashPrefix = 'scrypt';
 
-function deriveKey(password: string, salt: Buffer): Promise<Buffer> {
+export function deriveKey(password: string, salt: Buffer, keyLength = passwordHashLength): Promise<Buffer> {
 	return new Promise((resolve, reject) => {
 		scrypt(password.normalize('NFKC'), salt, keyLength, scryptOptions, (error, derivedKey) => {
 			if (error) reject(error);

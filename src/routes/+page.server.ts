@@ -9,9 +9,16 @@ async function findCopySource(binId: string | null, event: Parameters<PageServer
 	if (!binId) return null;
 	const bin = await findBinRecord(binId);
 	if (!bin || bin.language === 'img' || isBurnPending(bin, event.locals.user)) return null;
-	const access = await checkBinAccess(bin, { viewer: event.locals.user, cookies: event.cookies });
+	const { access, bin: openedBin } = await checkBinAccess(bin, {
+		viewer: event.locals.user,
+		cookies: event.cookies
+	});
 	if (access !== 'granted') return null;
-	return { name: `Copy of ${bin.name}`.slice(0, maxNameLength), language: bin.language, content: bin.content };
+	return {
+		name: `Copy of ${openedBin.name}`.slice(0, maxNameLength),
+		language: openedBin.language,
+		content: openedBin.content
+	};
 }
 
 export const load: PageServerLoad = async (event) => {

@@ -1,4 +1,5 @@
 import { error, fail, redirect, type RequestEvent } from '@sveltejs/kit';
+import { rememberBinKey } from './binAccess.ts';
 import { createBin } from './bins.ts';
 import { parseBinSettings, readBinSettingsForm } from './binSettings.ts';
 import { binCreationLimiter } from './rateLimit.ts';
@@ -52,5 +53,6 @@ export async function createBinFromForm(event: RequestEvent) {
 	const created = await createBin(parsedBin.value, event.locals.user?.id ?? null, settings.value);
 	if (!created.ok) return fail(507, { errorMessage: created.message });
 
-	redirect(303, `/${created.value}?created=1`);
+	if (created.value.binKey) rememberBinKey(event.cookies, created.value.id, created.value.binKey);
+	redirect(303, `/${created.value.id}?created=1`);
 }

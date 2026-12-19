@@ -41,7 +41,7 @@ export const features: { icon: IconName; title: string; text: string }[] = [
 	{
 		icon: 'lock',
 		title: 'Private and password bins',
-		text: 'Share by link, protect a bin with a password, or keep it just for yourself.'
+		text: 'Share by link, encrypt a bin with a password, or keep it just for yourself.'
 	},
 	{
 		icon: 'flame',
@@ -75,7 +75,7 @@ export function buildFaq(maxImageSize: string) {
 		{
 			question: 'Who can see my bin?',
 			answer:
-				'By default, anyone who has the link. You can also protect a bin with a password or make it visible only to you. Bins are never listed publicly and search engines are asked not to index them.'
+				'By default, anyone who has the link. You can also protect a bin with a password or make it visible only to you. Password protected bins are encrypted, so not even site admins can read them without the password. Bins are never listed publicly and search engines are asked not to index them.'
 		},
 		{
 			question: 'Do I need an account?',

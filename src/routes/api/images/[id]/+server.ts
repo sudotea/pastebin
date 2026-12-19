@@ -12,7 +12,7 @@ import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, request, getClientAddress }) => {
 	const apiUser = await resolveApiUser(request);
-	const { bin, access } = await findAccessibleBin(params.id, {
+	const { bin, access, binKey } = await findAccessibleBin(params.id, {
 		viewer: apiUser,
 		password: readPasswordHeader(request),
 		clientAddress: getClientAddress()
@@ -20,7 +20,7 @@ export const GET: RequestHandler = async ({ params, request, getClientAddress })
 	if (!bin.image || bin.language !== 'img') error(404, 'Image not found');
 	if (access !== 'granted') error(401, 'Send the bin password in the X-Bin-Password header');
 
-	const response = await imageResponse(bin.image, bin.name);
+	const response = await imageResponse(bin.image, bin.name, binKey);
 	await completeView(bin, apiUser);
 	if (bin.visibility !== 'link') response.headers.set('Cache-Control', 'private, no-store');
 	return response;
@@ -29,14 +29,14 @@ export const GET: RequestHandler = async ({ params, request, getClientAddress })
 export const PUT: RequestHandler = async (event) => {
 	enforceCreationLimit(event);
 	const apiUser = await requireApiUser(event.request);
-	const bin = await findOwnedBin(event.params.id, apiUser);
+	const { bin, binKey } = await findOwnedBin(event.params.id, apiUser, event.request);
 	const { maxImageBytes } = await getSettings();
 	rejectOversizedBody(event.request, maxImageBytes);
 
 	const { image } = await readImageRequest(event.request, event.url, maxImageBytes);
 	if (!image.ok) error(400, image.message);
 
-	await replaceBinImage(bin, apiUser, image.value);
+	await replaceBinImage(bin, apiUser, image.value, binKey);
 	return json({
 		id: bin.publicId,
 		mimeType: image.value.mimeType,

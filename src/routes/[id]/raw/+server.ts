@@ -5,7 +5,7 @@ import { completeView, findAccessibleBin } from '#lib/server/binViewing.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params, locals, cookies, request, getClientAddress }) => {
-	const { bin, access } = await findAccessibleBin(params.id, {
+	const { bin, access, binKey } = await findAccessibleBin(params.id, {
 		viewer: locals.user,
 		cookies,
 		password: readPasswordHeader(request),
@@ -26,7 +26,7 @@ export const GET: RequestHandler = async ({ params, locals, cookies, request, ge
 	}
 
 	if (!bin.image) error(404, 'Image not found');
-	const response = await imageResponse(bin.image, bin.name);
+	const response = await imageResponse(bin.image, bin.name, binKey);
 	await completeView(bin, locals.user);
 	for (const [name, value] of Object.entries(cacheHeaders)) response.headers.set(name, value);
 	return response;

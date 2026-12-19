@@ -1,5 +1,5 @@
 import { error, type Cookies } from '@sveltejs/kit';
-import { canManageBin, checkBinAccess, isBinOwner, type BinAccess } from './binAccess.ts';
+import { canManageBin, checkBinAccess, isBinOwner, type AccessResult } from './binAccess.ts';
 import { removeBinsByRecords } from './binRemoval.ts';
 import { findBinRecord, recordBinView, toBinSummary } from './bins.ts';
 import type { BinRecord } from './database/index.ts';
@@ -26,15 +26,15 @@ export function toBinDetails(bin: BinRecord, viewer: SessionUser | null): BinDet
 export async function findAccessibleBin(
 	binId: string,
 	request: ViewRequest
-): Promise<{ bin: BinRecord; access: BinAccess }> {
+): Promise<AccessResult> {
 	if (request.password && request.clientAddress) {
 		if (!loginLimiter(`bin-password:${request.clientAddress}`)) error(429, 'Too many password attempts');
 	}
 	const bin = await findBinRecord(binId);
 	if (!bin) error(404, 'Bin not found');
-	const access = await checkBinAccess(bin, request);
-	if (access === 'denied') error(404, 'Bin not found');
-	return { bin, access };
+	const result = await checkBinAccess(bin, request);
+	if (result.access === 'denied') error(404, 'Bin not found');
+	return result;
 }
 
 export function isBurnPending(bin: BinRecord, viewer: SessionUser | null): boolean {

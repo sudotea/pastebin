@@ -34,10 +34,10 @@ export const POST: RequestHandler = async (event) => {
 
 	return json(
 		{
-			id: created.value,
+			id: created.value.id,
 			mimeType: image.value.mimeType,
 			sizeBytes: image.value.bytes.byteLength,
-			...binLinks(event.url.origin, created.value)
+			...binLinks(event.url.origin, created.value.id)
 		},
 		{ status: 201 }
 	);
